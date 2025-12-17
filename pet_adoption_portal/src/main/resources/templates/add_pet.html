@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Pet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input {
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 12px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Add Pet</h2>
+    <form th:action="@{/admin/add-pet}" th:object="${pet}" method="post">
+        <input type="text" th:field="*{name}" placeholder="Name" required />
+        <input type="text" th:field="*{type}" placeholder="Type" required />
+        <input type="text" th:field="*{breed}" placeholder="Breed" required />
+        <input type="number" th:field="*{age}" placeholder="Age" required />
+        <input type="text" th:field="*{gender}" placeholder="Gender" required />
+        <input type="text" th:field="*{imageUrl}" placeholder="Image URL" />
+        <button type="submit">Add Pet</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 90%;
+            max-width: 1000px;
+            border-collapse: collapse;
+            background-color: #1e1e1e;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background-color: #2e2e2e;
+        }
+
+        tr:hover {
+            background-color: #2a2a2a;
+        }
+
+        select, input[type="text"], input[type="number"], button {
+            padding: 10px 14px;
+            margin: 4px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        select {
+            background-color: #2e2e2e;
+            color: white;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        a {
+            margin-top: 20px;
+            color: #00bfff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Adoption Applications</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>User</th>
+        <th>Pet</th>
+        <th>Status</th>
+        <th>Message</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="app : ${applications}">
+        <td th:text="${app.user.name}"></td>
+        <td th:text="${app.pet.name}"></td>
+        <td th:text="${app.status}"></td>
+        <td th:text="${app.message}"></td>
+        <td>
+            <form th:action="@{'/admin/update-status/' + ${app.id}}" method="post">
+                <select name="status">
+                    <option th:selected="${app.status == 'PENDING'}">PENDING</option>
+                    <option th:selected="${app.status == 'APPROVED'}">APPROVED</option>
+                    <option th:selected="${app.status == 'REJECTED'}">REJECTED</option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/admin/add-pet}">+ Add New Pet</a>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+package com.petadoptionportal.pet_adoption_portal;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class PetAdoptionPortalApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
